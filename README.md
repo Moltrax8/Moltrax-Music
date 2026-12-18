@@ -4,6 +4,10 @@ Show the song playing in Spotify for Windows on your own website. A small tray a
 
 **Visitors see your listening activity. They can’t change your playback.** There is no Spotify API key, password, audio stream or shared service account.
 
+![The real widget with a sample classical track above an illustrated sunset](docs/images/panel.png)
+
+Try the [example](examples/index.html) locally by serving this repository over HTTP and opening `/examples/`. It uses sample tracks and makes no external requests until you follow a Spotify link.
+
 ## Get started
 
 1. Open **Releases** on this repository. Download `Moltrax-Music-Setup-x64.exe` for a Start menu shortcut or extract `Moltrax-Music-Portable-x64.zip`. The Windows runtime is bundled. These files are unsigned. Verify the SHA-256 in the release before running them.

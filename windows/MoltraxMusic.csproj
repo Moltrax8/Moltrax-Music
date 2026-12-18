@@ -26,6 +26,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="MusicUiChecks" />
     <EmbeddedResource Include="../setup/kit.generated.json" LogicalName="kit.json" />
+    <EmbeddedResource Include="../assets/music.ico" LogicalName="music.ico" />
   </ItemGroup>
   <Target Name="PrepareReceiver" BeforeTargets="PrepareForBuild">
     <Exec WorkingDirectory=".." Command="node scripts/bundle.mjs" />

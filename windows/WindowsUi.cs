@@ -4,6 +4,12 @@ namespace MoltraxMusic;
 
 internal class MusicWindow : Form
 {
+    internal static Icon RecordIcon(int size)
+    {
+        using var source=typeof(MusicWindow).Assembly.GetManifestResourceStream("music.ico")!;
+        using var icon=new Icon(source,size,size);
+        return (Icon)icon.Clone();
+    }
     protected readonly FlowLayoutPanel Body;
     private readonly int span;
     private static readonly bool Contrast=SystemInformation.HighContrast;
@@ -16,7 +22,7 @@ internal class MusicWindow : Form
     internal MusicWindow()
     {
         Text="Moltrax Music";
-        Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)??SystemIcons.Application;
+        Icon=RecordIcon(Px(32));
         StartPosition=FormStartPosition.CenterScreen;
         FormBorderStyle=FormBorderStyle.FixedDialog;
         AutoScaleMode=AutoScaleMode.Dpi;
@@ -46,7 +52,7 @@ internal class MusicWindow : Form
         AcceptButton=CancelButton=null;
         foreach(var control in Body.Controls.Cast<Control>().ToArray())control.Dispose();
         var top=new FlowLayoutPanel{AutoSize=true,FlowDirection=FlowDirection.LeftToRight,WrapContents=false,Margin=Padding.Empty};
-        var mark=new PictureBox{Width=Px(34),Height=Px(34),SizeMode=PictureBoxSizeMode.Zoom,Image=Icon?.ToBitmap(),
+        var mark=new PictureBox{Width=Px(32),Height=Px(32),SizeMode=PictureBoxSizeMode.Zoom,Image=Icon?.ToBitmap(),
             Margin=new Padding(0,0,Px(10),0)};
         mark.Disposed+=(_,_)=>mark.Image?.Dispose();
         top.Controls.Add(mark);
@@ -79,6 +85,10 @@ internal class MusicWindow : Form
         button.FlatAppearance.BorderColor=Contrast?Ink:primary?Accent:Color.FromArgb(165,174,181);
         button.FlatAppearance.MouseOverBackColor=Contrast?SystemColors.Highlight:
             primary?Color.FromArgb(36,74,99):Color.FromArgb(237,231,219);
+        if(primary && !Contrast)button.EnabledChanged+=(_,_)=>{
+            button.BackColor=button.Enabled?Accent:Color.FromArgb(225,228,231);
+            button.FlatAppearance.BorderColor=button.Enabled?Accent:Color.FromArgb(201,205,208);
+        };
         Body.Controls.Add(button);
         if(primary)AcceptButton=button;
         return button;
@@ -156,6 +166,7 @@ internal sealed class SetupForm : MusicWindow
             }
         };
         ActiveControl=site;
+        site.Select(site.TextLength,0);
         Fit();
     }
 
@@ -227,6 +238,7 @@ internal sealed class EmbedForm : MusicWindow
         code.WordWrap=true;
         code.Height=Px(76);
         var copy=ActionButton("Copy website code",true);
+        ActiveControl=copy;
         copy.Click+=(_,_)=>Copy(copy,device.Embed);
         Caption("The panel stays hidden until the first track arrives. Drag it on desktop or mobile. Visitors can’t change your playback.",gap:16);
         Caption("Right-click the record by the Windows clock to pause or clear your feed. Open the app again after signing in to Windows.");

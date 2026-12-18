@@ -1,6 +1,7 @@
 {
   "name": "moltrax-music",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "A Windows Spotify tray companion and a read-only music widget for your website.",

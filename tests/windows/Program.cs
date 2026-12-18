@@ -66,6 +66,17 @@ internal static class UiChecks
             a.Close();
         }
         Require(!Directory.Exists(dir),"Closing setup must not save anything");
+        var temporary = Directory.CreateTempSubdirectory("ReceiverKit-");
+        using (var kit=typeof(SetupForm).Assembly.GetManifestResourceStream("kit.json")!)
+        {
+            var exported=draft.Export(temporary.FullName,kit);
+            Require(File.Exists(Path.Combine(exported,"Setup.cmd")),"Setup script missing");
+            Require(File.Exists(Path.Combine(exported,"receiver","widget.generated.mjs")),"Worker asset missing");
+            Require(Directory.GetFiles(exported,"*",SearchOption.AllDirectories).All(f=>!File.ReadAllText(f).Contains(key)),"Key in kit");
+            var local=Path.Combine(exported,"receiver","wrangler.local.json");
+            Require(File.ReadAllText(local).Contains(draft.Site),"Site config");
+            File.WriteAllText("out/fixture-path.txt",exported);
+        }
         draft.Remember();
         Require(Settings.Resume()==draft && Settings.Load() is null,"Protected pending setup");
         using(var a=new SetupForm(Settings.Resume()))

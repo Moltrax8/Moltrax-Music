@@ -35,7 +35,7 @@ internal static class Program
 internal sealed class MusicTray : ApplicationContext
 {
     private readonly SynchronizationContext ui = new WindowsFormsSynchronizationContext();
-    private readonly NotifyIcon icon = new() { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) ?? SystemIcons.Application };
+    private readonly NotifyIcon icon = new() { Icon = MusicWindow.RecordIcon(32) };
     private readonly ToolStripMenuItem toggle = new("Pause sharing");
     private readonly System.Windows.Forms.Timer timer = new();
     private readonly Receiver receiver;
@@ -343,6 +343,7 @@ internal sealed class MusicTray : ApplicationContext
             }
             code?.Dispose();
             icon.Visible = false;
+            icon.Icon?.Dispose();
             icon.ContextMenuStrip?.Dispose();
             icon.Dispose();
             receiver.Dispose();
