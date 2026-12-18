@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="windows/**/*.cs" />
+    <Compile Include="../windows/Receiver.cs" Link="Receiver.cs" />
+    <Compile Include="../windows/Connection.cs" Link="Connection.cs" />
+    <Compile Include="../windows/Sources.cs" Link="Sources.cs" />
+    <EmbeddedResource Include="../setup/kit.generated.json" LogicalName="kit.json" />
+  </ItemGroup>
+  <Target Name="PrepareReceiver" BeforeTargets="PrepareForBuild">
+    <Exec WorkingDirectory=".." Command="node scripts/bundle.mjs" />
+  </Target>
+</Project>

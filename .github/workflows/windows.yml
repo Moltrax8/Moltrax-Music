@@ -1,0 +1,67 @@
+name: Verify Windows packages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      DOTNET_NOLOGO: '1'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.15.0'
+          package-manager-cache: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.405'
+      - name: Check the sender and receiver
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+          npm run check:worker
+          npm run test:sender
+      - name: Package Windows x64
+        shell: pwsh
+        run: |
+          if (-not (Test-Path -LiteralPath (Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'NSIS\makensis.exe'))) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE) { throw 'NSIS install failed.' }
+          }
+          ./scripts/Package.ps1
+      - name: Verify the installed and portable packages on a fresh account
+        shell: pwsh
+        run: ./tests/windows/Acceptance.ps1
+      - name: Verify consent, pairing storage and website setup UI
+        shell: pwsh
+        run: dotnet run -c Release --project tests/windows/MusicUiChecks.csproj
+      - name: Retain synthetic UI previews
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview
+          path: screens/*.png
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Keep verified distributions
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: |
+            dist/Moltrax-Music-Setup-x64.exe
+            dist/Moltrax-Music-Portable-x64.zip
+            dist/Moltrax-Music-Widget.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3

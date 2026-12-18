@@ -1,0 +1,27 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/.wrangler/
+**/.dev.vars*
+**/.env*
+*.bin
+*.user
+*.log
+*.pfx
+*.key
+*.pem
+*.secrets
+*.token
+*.local.json
+*.local.jsonc
+*.generated.mjs
+.DS_Store
+.vs/
+.vscode/
+Thumbs.db
+setup/kit.generated.json
+dist/
+out/
+TestResults/
+screens/
+Music receiver */

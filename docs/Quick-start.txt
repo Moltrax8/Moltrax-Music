@@ -1,0 +1,26 @@
+Moltrax Music for Windows
+
+1. Open Moltrax Music. Enter the exact HTTPS address visitors use for your site.
+2. Save a receiver folder. Use a location you can find again, outside your site.
+3. Install Node.js 24 LTS from https://nodejs.org/ if needed. Run Setup.cmd
+   in that folder. Sign in at the Cloudflare address shown in the terminal.
+   Check the account and requested permissions. Only approve your own request.
+4. Copy the resulting https://…workers.dev URL back into the app.
+5. Review what will be public. Check the box and select Connect and share.
+6. Copy the website code and paste it before </body>. Publish the page.
+7. Start a track in Spotify for Windows. The widget appears after the first track.
+   Reload a page that was already open or give it up to 45 seconds.
+
+The Windows tray icon is a record. Left-click to see your website code.
+Right-click to pause, clear the public feed, export a receiver update or exit.
+The app runs only when you open it. Spotify in a browser and phones are ignored.
+
+The title, artist, small cover, playback progress and five recent tracks are
+public. Spotify can expose ads, podcasts and private sessions to Windows.
+Pause before sensitive playback. To remove shared data, choose Clear shared
+songs and pause while online and wait for confirmation. Anyone can save what
+you have already shared. Uninstalling does not delete the Cloudflare Worker.
+
+To upgrade, exit the tray app and run a newer setup. Keep the receiver URL.
+To remove everything, clear the feed first, delete the Worker in Cloudflare,
+uninstall the app and remove any exported receiver folders.
